@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard de Clima e Previsão do Tempo</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app-container">
+    <!-- Cabeçalho com título, busca por cidade e botão de atualizar -->
+    <header class="app-header">
+      <div>
+        <h1>Clima &amp; Previsão</h1>
+        <p class="subtitle">Consulte condições atuais e previsão resumida por cidade</p>
+      </div>
+
+      <form id="search-form" class="search-form" aria-label="Buscar cidade">
+        <input
+          type="text"
+          id="city-input"
+          class="search-input"
+          placeholder="Ex.: Janaúba, São Paulo, Lisboa..."
+          autocomplete="off"
+          aria-label="Nome da cidade"
+          required
+        />
+        <button type="submit" id="search-btn" class="btn btn-primary">
+          Buscar
+        </button>
+        <button
+          type="button"
+          id="refresh-btn"
+          class="btn btn-secondary"
+          title="Atualizar dados da cidade atual"
+          aria-label="Atualizar dados"
+          disabled
+        >
+          ↻ Atualizar
+        </button>
+      </form>
+    </header>
+
+    <!-- Painel opcional para inserir chave localmente caso não esteja configurada -->
+    <section id="key-setup-banner" class="key-banner hidden" aria-live="polite">
+      <div class="key-banner-content">
+        <strong>Chave da API não configurada</strong>
+        <p>
+          Cole sua chave gratuita da OpenWeatherMap abaixo para testar localmente
+          (ela ficará salva apenas no <code>localStorage</code> deste navegador).
+        </p>
+        <div class="key-input-group">
+          <input
+            type="password"
+            id="api-key-input"
+            class="key-input"
+            placeholder="Cole sua API Key aqui..."
+            aria-label="Chave de API da OpenWeatherMap"
+          />
+          <button type="button" id="save-key-btn" class="btn btn-primary">
+            Salvar chave
+          </button>
+          <button type="button" id="clear-key-btn" class="btn btn-ghost">
+            Limpar
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Estado de carregamento (loading) -->
+    <section id="loading-state" class="status-card hidden" aria-live="polite">
+      <div class="spinner" aria-hidden="true"></div>
+      <p>Buscando informações meteorológicas...</p>
+    </section>
+
+    <!-- Estado de erro amigável -->
+    <section id="error-state" class="status-card error-card hidden" role="alert" aria-live="assertive">
+      <h2 id="error-title">Ops! Algo deu errado</h2>
+      <p id="error-message">Não foi possível carregar os dados do clima.</p>
+    </section>
+
+    <!-- Conteúdo principal do clima -->
+    <section id="weather-content" class="weather-content hidden">
+      <!-- Card de clima atual -->
+      <article class="current-weather-card" aria-label="Clima atual">
+        <div class="current-main">
+          <div>
+            <p id="updated-at" class="updated-at">Atualizado agora</p>
+            <h2 id="city-name" class="city-name">--</h2>
+            <p id="weather-description" class="weather-description">--</p>
+          </div>
+
+          <div class="temp-block">
+            <img
+              id="weather-icon"
+              src=""
+              alt="Ícone da condição do tempo"
+              class="weather-icon"
+            />
+            <span id="current-temp" class="current-temp">--°C</span>
+          </div>
+        </div>
+
+        <!-- Métricas detalhadas -->
+        <div class="metrics-grid">
+          <div class="metric-item">
+            <span class="metric-label">Sensação térmica</span>
+            <strong id="feels-like" class="metric-value">--°C</strong>
+          </div>
+          <div class="metric-item">
+            <span class="metric-label">Umidade</span>
+            <strong id="humidity" class="metric-value">--%</strong>
+          </div>
+          <div class="metric-item">
+            <span class="metric-label">Velocidade do vento</span>
+            <strong id="wind-speed" class="metric-value">-- km/h</strong>
+          </div>
+        </div>
+      </article>
+
+      <!-- Previsão resumida para os próximos dias -->
+      <section class="forecast-section" aria-label="Previsão para os próximos dias">
+        <h3 class="section-title">Próximos dias</h3>
+        <div id="forecast-list" class="forecast-grid"></div>
+      </section>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
